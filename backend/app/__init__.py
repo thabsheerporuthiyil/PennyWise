@@ -1,0 +1,1 @@
+"""PennyWise application package."""

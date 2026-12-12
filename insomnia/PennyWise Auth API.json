@@ -1,0 +1,1428 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-08T09:25:20.680Z",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "wrk_pennywise_api",
+      "parentId": null,
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "PennyWise API",
+      "description": "PennyWise API requests for authentication, finance tracking, analytics, and the independent personal-debt ledger.",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_pennywise_base",
+      "parentId": "wrk_pennywise_api",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8000/api/v1",
+        "email": "your.email@example.com",
+        "password": "Example-Only-Password-123!",
+        "display_name": "Insomnia Tester",
+        "verification_code": "123456",
+        "reset_token": "paste-password-reset-token-here",
+        "access_token": "paste-access-token-from-login-here",
+        "account_id": "paste-account-id-here",
+        "destination_account_id": "paste-destination-account-id-here",
+        "category_id": "paste-category-id-here",
+        "transaction_id": "paste-transaction-id-here",
+        "transaction_date": "2026-12-08",
+        "idempotency_key": "finance-request-0001",
+        "income_category_id": "paste-income-category-id-here",
+        "expense_idempotency_key": "expense-request-0001",
+        "income_idempotency_key": "income-request-0001",
+        "transfer_idempotency_key": "transfer-request-0001",
+        "analytics_months": "6",
+        "analytics_currency": "INR",
+        "debt_id": "paste-debt-id-here",
+        "debt_payment_id": "paste-debt-payment-id-here",
+        "debt_date": "2026-12-08",
+        "debt_due_date": "2027-01-15",
+        "debt_payment_date": "2026-12-08",
+        "debt_idempotency_key": "debt-payment-request-0001"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "email",
+          "password",
+          "display_name",
+          "verification_code",
+          "reset_token",
+          "access_token",
+          "account_id",
+          "destination_account_id",
+          "category_id",
+          "transaction_id",
+          "transaction_date",
+          "idempotency_key",
+          "income_category_id",
+          "expense_idempotency_key",
+          "income_idempotency_key",
+          "transfer_idempotency_key",
+          "analytics_months",
+          "analytics_currency",
+          "debt_id",
+          "debt_payment_id",
+          "debt_date",
+          "debt_due_date",
+          "debt_payment_date",
+          "debt_idempotency_key"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1,
+      "_type": "environment"
+    },
+    {
+      "_id": "jar_pennywise",
+      "parentId": "wrk_pennywise_api",
+      "name": "Default Jar",
+      "cookies": [],
+      "_type": "cookie_jar"
+    },
+    {
+      "_id": "fld_health",
+      "parentId": "wrk_pennywise_api",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "00 Â· Health",
+      "description": "Confirm the API process is running.",
+      "environment": {},
+      "metaSortKey": -1796671382082,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_pw_1",
+      "parentId": "fld_health",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Health",
+      "description": "",
+      "url": "{{ _.base_url }}/health",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_account",
+      "parentId": "wrk_pennywise_api",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "01 Â· Account",
+      "description": "Registration, email OTP verification, login, and profile lookup. Verification codes and reset tokens arrive by email.",
+      "environment": {},
+      "metaSortKey": -1796671382082,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_pw_2",
+      "parentId": "fld_account",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Register",
+      "description": "Creates a pending account and sends a verification email. Set email/password/display_name in Base Environment first.",
+      "url": "{{ _.base_url }}/auth/register",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\",\n  \"display_name\": \"{{ _.display_name }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -2,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_3",
+      "parentId": "fld_account",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Verify email",
+      "description": "Enter the six-digit code from the verification email. Set email and verification_code in Base Environment.",
+      "url": "{{ _.base_url }}/auth/verify-email",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"code\": \"{{ _.verification_code }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -3,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_4",
+      "parentId": "fld_account",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Resend verification",
+      "description": "Returns a generic response and emails a fresh six-digit verification code when eligible.",
+      "url": "{{ _.base_url }}/auth/resend-verification",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.email }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -4,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_5",
+      "parentId": "fld_account",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Login",
+      "description": "Signs in and stores pennywise_refresh in Insomnia's cookie jar. Copy access_token from the response into Base Environment for protected requests.",
+      "url": "{{ _.base_url }}/auth/login",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.email }}\",\n  \"password\": \"{{ _.password }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -5,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_6",
+      "parentId": "fld_account",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Current user",
+      "description": "",
+      "url": "{{ _.base_url }}/auth/me",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -6,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_session",
+      "parentId": "wrk_pennywise_api",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "02 Â· Sessions",
+      "description": "Refresh rotates the HttpOnly refresh cookie. Insomnia should retain cookies for this API host automatically.",
+      "environment": {},
+      "metaSortKey": -1796671382082,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_pw_7",
+      "parentId": "fld_session",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Refresh access token",
+      "description": "Uses pennywise_refresh from the Insomnia cookie jar; copy the new access_token from response into Base Environment.",
+      "url": "{{ _.base_url }}/auth/refresh",
+      "method": "POST",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -7,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_8",
+      "parentId": "fld_session",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Logout current session",
+      "description": "Revokes the refresh session and clears its cookie.",
+      "url": "{{ _.base_url }}/auth/logout",
+      "method": "POST",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -8,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_9",
+      "parentId": "fld_session",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Logout all sessions",
+      "description": "Requires access_token. Revokes every active session for this user.",
+      "url": "{{ _.base_url }}/auth/logout-all",
+      "method": "POST",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -9,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_password",
+      "parentId": "wrk_pennywise_api",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "03 Â· Password",
+      "description": "Password recovery is email-based; change-password requires a valid access token.",
+      "environment": {},
+      "metaSortKey": -1796671382082,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_pw_10",
+      "parentId": "fld_password",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Forgot password",
+      "description": "Returns a generic response. Check email for reset link/token.",
+      "url": "{{ _.base_url }}/auth/password/forgot",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"{{ _.email }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -10,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_11",
+      "parentId": "fld_password",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Reset password",
+      "description": "Paste the one-time password reset token into reset_token. New passwords must be 12â€“128 characters.",
+      "url": "{{ _.base_url }}/auth/password/reset",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"{{ _.reset_token }}\",\n  \"new_password\": \"Replace-This-Password-123!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -11,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pw_12",
+      "parentId": "fld_password",
+      "modified": 1796671382082,
+      "created": 1796671382082,
+      "name": "Change password",
+      "description": "Requires access_token. Changing the password revokes all active sessions.",
+      "url": "{{ _.base_url }}/auth/password/change",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"current_password\": \"{{ _.password }}\",\n  \"new_password\": \"Replace-This-Password-123!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -12,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request"
+    },
+    {
+      "description": "Create and manage your cash, bank, card, and other accounts.",
+      "parentId": "wrk_pennywise_api",
+      "_type": "request_group",
+      "created": 1796718419881,
+      "name": "04 · Accounts",
+      "modified": 1796718419881,
+      "_id": "fld_accounts_finance",
+      "environment": {},
+      "metaSortKey": -100
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Lists your active accounts. Add ?include_archived=true to include archived accounts. Supports limit and offset.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_accounts_list",
+      "settingStoreCookies": true,
+      "metaSortKey": -101,
+      "isPrivate": false,
+      "method": "GET",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "List accounts",
+      "parentId": "fld_accounts_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/accounts"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Everyday checking\",\n  \"account_type\": \"checking\",\n  \"currency\": \"INR\",\n  \"opening_balance\": \"1000.00\"\n}"
+      },
+      "description": "Creates an account. Currency defaults to your profile currency. Copy the returned id into account_id.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_accounts_create",
+      "settingStoreCookies": true,
+      "metaSortKey": -102,
+      "isPrivate": false,
+      "method": "POST",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Create account",
+      "parentId": "fld_accounts_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/accounts"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Returns one of your accounts and its calculated balance.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_accounts_get",
+      "settingStoreCookies": true,
+      "metaSortKey": -103,
+      "isPrivate": false,
+      "method": "GET",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Get account",
+      "parentId": "fld_accounts_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/accounts/{{ _.account_id }}"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Everyday checking\"\n}"
+      },
+      "description": "Update supplied fields only. Currency cannot change after transactions exist. Archive with is_archived=true.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_accounts_update",
+      "settingStoreCookies": true,
+      "metaSortKey": -104,
+      "isPrivate": false,
+      "method": "PATCH",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Update account",
+      "parentId": "fld_accounts_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/accounts/{{ _.account_id }}"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Deletes an account only when it has no transaction history. Archive accounts with history.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_accounts_delete",
+      "settingStoreCookies": true,
+      "metaSortKey": -105,
+      "isPrivate": false,
+      "method": "DELETE",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Delete account",
+      "parentId": "fld_accounts_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/accounts/{{ _.account_id }}"
+    },
+    {
+      "description": "Create and manage income and expense categories.",
+      "parentId": "wrk_pennywise_api",
+      "_type": "request_group",
+      "created": 1796718419881,
+      "name": "05 · Categories",
+      "modified": 1796718419881,
+      "_id": "fld_categories_finance",
+      "environment": {},
+      "metaSortKey": -200
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Lists active categories. Filter with category_type=income or expense; use include_archived=true to include archived categories.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_categories_list",
+      "settingStoreCookies": true,
+      "metaSortKey": -201,
+      "isPrivate": false,
+      "method": "GET",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "List categories",
+      "parentId": "fld_categories_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/categories"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Groceries\",\n  \"category_type\": \"expense\"\n}"
+      },
+      "description": "Category names are unique per user and type, ignoring case. Copy returned id into category_id.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_categories_create",
+      "settingStoreCookies": true,
+      "metaSortKey": -202,
+      "isPrivate": false,
+      "method": "POST",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Create category",
+      "parentId": "fld_categories_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/categories"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Returns one of your categories.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_categories_get",
+      "settingStoreCookies": true,
+      "metaSortKey": -203,
+      "isPrivate": false,
+      "method": "GET",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Get category",
+      "parentId": "fld_categories_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/categories/{{ _.category_id }}"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Food and groceries\"\n}"
+      },
+      "description": "Update the name or archive status. Categories used by transactions cannot be deleted.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_categories_update",
+      "settingStoreCookies": true,
+      "metaSortKey": -204,
+      "isPrivate": false,
+      "method": "PATCH",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Update category",
+      "parentId": "fld_categories_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/categories/{{ _.category_id }}"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Deletes an unused category. Archive categories already used by transactions.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_categories_delete",
+      "settingStoreCookies": true,
+      "metaSortKey": -205,
+      "isPrivate": false,
+      "method": "DELETE",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Delete category",
+      "parentId": "fld_categories_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/categories/{{ _.category_id }}"
+    },
+    {
+      "description": "Create income, expense, and same-currency transfer ledger entries.",
+      "parentId": "wrk_pennywise_api",
+      "_type": "request_group",
+      "created": 1796718419881,
+      "name": "06 · Transactions",
+      "modified": 1796718419881,
+      "_id": "fld_transactions_finance",
+      "environment": {},
+      "metaSortKey": -300
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Lists your transactions. Filter by account_id, category_id, transaction_type, start_date, and end_date. Supports limit and offset.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_transactions_list",
+      "settingStoreCookies": true,
+      "metaSortKey": -301,
+      "isPrivate": false,
+      "method": "GET",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "List transactions",
+      "parentId": "fld_transactions_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/transactions"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"transaction_type\": \"expense\",\n  \"account_id\": \"{{ _.account_id }}\",\n  \"category_id\": \"{{ _.category_id }}\",\n  \"amount\": \"25.50\",\n  \"transaction_date\": \"{{ _.transaction_date }}\",\n  \"description\": \"Lunch\"\n}"
+      },
+      "description": "Every create needs a fresh Idempotency-Key (8–128 letters, digits, dot, underscore, colon, or hyphen). Reuse the same key only when retrying the identical payload. Amounts allow at most two decimal places.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        },
+        {
+          "value": "{{ _.expense_idempotency_key }}",
+          "name": "Idempotency-Key"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_transactions_create_expense",
+      "settingStoreCookies": true,
+      "metaSortKey": -302,
+      "isPrivate": false,
+      "method": "POST",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Create expense",
+      "parentId": "fld_transactions_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/transactions"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"transaction_type\": \"income\",\n  \"account_id\": \"{{ _.account_id }}\",\n  \"category_id\": \"{{ _.income_category_id }}\",\n  \"amount\": \"2500.00\",\n  \"transaction_date\": \"{{ _.transaction_date }}\",\n  \"description\": \"Pay\"\n}"
+      },
+      "description": "Use an income category, or omit category_id. Use a fresh Idempotency-Key.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        },
+        {
+          "value": "{{ _.income_idempotency_key }}",
+          "name": "Idempotency-Key"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_transactions_create_income",
+      "settingStoreCookies": true,
+      "metaSortKey": -303,
+      "isPrivate": false,
+      "method": "POST",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Create income",
+      "parentId": "fld_transactions_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/transactions"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"transaction_type\": \"transfer\",\n  \"account_id\": \"{{ _.account_id }}\",\n  \"to_account_id\": \"{{ _.destination_account_id }}\",\n  \"amount\": \"100.00\",\n  \"transaction_date\": \"{{ _.transaction_date }}\",\n  \"description\": \"Move to cash\"\n}"
+      },
+      "description": "Transfers require two different accounts with the same currency and cannot have a category. Use a fresh Idempotency-Key.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        },
+        {
+          "value": "{{ _.transfer_idempotency_key }}",
+          "name": "Idempotency-Key"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_transactions_create_transfer",
+      "settingStoreCookies": true,
+      "metaSortKey": -304,
+      "isPrivate": false,
+      "method": "POST",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Create transfer",
+      "parentId": "fld_transactions_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/transactions"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Returns one of your transactions.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_transactions_get",
+      "settingStoreCookies": true,
+      "metaSortKey": -305,
+      "isPrivate": false,
+      "method": "GET",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Get transaction",
+      "parentId": "fld_transactions_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/transactions/{{ _.transaction_id }}"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"amount\": \"28.00\",\n  \"description\": \"Updated description\"\n}"
+      },
+      "description": "Updates supplied fields. When changing transaction type, provide a payload that matches the new type (including clearing incompatible category/destination fields with null if required).",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "application/json",
+          "name": "Content-Type"
+        },
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_transactions_update",
+      "settingStoreCookies": true,
+      "metaSortKey": -306,
+      "isPrivate": false,
+      "method": "PATCH",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Update transaction",
+      "parentId": "fld_transactions_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/transactions/{{ _.transaction_id }}"
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Deletes the ledger entry and recalculates account balances.",
+      "modified": 1796718419881,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_fin_transactions_delete",
+      "settingStoreCookies": true,
+      "metaSortKey": -307,
+      "isPrivate": false,
+      "method": "DELETE",
+      "created": 1796718419881,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Delete transaction",
+      "parentId": "fld_transactions_finance",
+      "parameters": [],
+      "url": "{{ _.base_url }}/transactions/{{ _.transaction_id }}"
+    },
+    {
+      "description": "Aggregated cash flow and spending insights. Results include all transactions in the selected period and currency.",
+      "parentId": "wrk_pennywise_api",
+      "_type": "request_group",
+      "created": 1796721920626,
+      "name": "07 · Analytics",
+      "modified": 1796721920626,
+      "_id": "fld_analytics",
+      "environment": {},
+      "metaSortKey": -700
+    },
+    {
+      "settingRebuildPath": true,
+      "settingSendCookies": true,
+      "authentication": {},
+      "body": {},
+      "description": "Returns monthly income and expenses plus expense breakdown by category. Transfers are excluded from cash flow totals. months supports 3–12 and currency must be a three-letter code.",
+      "modified": 1796721920626,
+      "headers": [
+        {
+          "value": "Bearer {{ _.access_token }}",
+          "name": "Authorization"
+        }
+      ],
+      "_type": "request",
+      "_id": "req_analytics_overview",
+      "settingStoreCookies": true,
+      "metaSortKey": -701,
+      "isPrivate": false,
+      "method": "GET",
+      "created": 1796721920626,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "name": "Analytics overview",
+      "parentId": "fld_analytics",
+      "parameters": [],
+      "url": "{{ _.base_url }}/analytics/overview?months={{ _.analytics_months }}&currency={{ _.analytics_currency }}"
+    },
+    {
+      "_id": "fld_debts",
+      "parentId": "wrk_pennywise_api",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "name": "08 ? Personal debts",
+      "description": "Separate personal obligations and settlement history. Never changes account balances or finance analytics.",
+      "environment": {},
+      "metaSortKey": -800,
+      "_type": "request_group"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/summary",
+      "name": "Debt summary",
+      "description": "Outstanding totals grouped by currency and direction. Settled and archived debts are excluded.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_summary"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts?include_archived=false&limit=50&offset=0",
+      "name": "List debts",
+      "description": "Filters supported: direction=owed_to_me|i_owe, status=open|partially_settled|settled, person, due_after, due_before, include_archived, limit, offset.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_list"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts",
+      "name": "Create debt",
+      "description": "Creates a separate debt record. It does not create an income/expense transaction or change any account balance. Currency defaults to your profile currency.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"person_name\": \"Alex\",\n  \"direction\": \"owed_to_me\",\n  \"amount\": \"1250.00\",\n  \"currency\": \"INR\",\n  \"debt_date\": \"{{ _.debt_date }}\",\n  \"due_date\": \"{{ _.debt_due_date }}\",\n  \"description\": \"Shared trip costs\",\n  \"notes\": \"Paid for the hotel.\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_create"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/{{ _.debt_id }}",
+      "name": "Get debt and settlement history",
+      "description": "Returns the debt, paid and remaining amounts, derived status, and recorded settlements.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_get"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/{{ _.debt_id }}",
+      "name": "Update debt",
+      "description": "Update descriptive fields. Amount cannot be reduced below the total already settled. Currency and direction are locked after a settlement.",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"person_name\": \"Alex\",\n  \"amount\": \"1250.00\",\n  \"due_date\": \"{{ _.debt_due_date }}\",\n  \"description\": \"Updated shared trip costs\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_update"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/{{ _.debt_id }}/payments",
+      "name": "Record debt settlement",
+      "description": "Record money received/paid against this debt. Requires a unique Idempotency-Key per new payment; reuse the same key only to retry an identical request. Settlement does not affect tracked finance balances.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"amount\": \"250.00\",\n  \"payment_date\": \"{{ _.debt_payment_date }}\",\n  \"note\": \"Partial repayment\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Idempotency-Key",
+          "value": "{{ _.debt_idempotency_key }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_add_payment"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/{{ _.debt_id }}/payments/{{ _.debt_payment_id }}",
+      "name": "Correct a settlement (void payment)",
+      "description": "Voids an erroneous settlement while retaining audit history. Remaining amount and status are recalculated. The voided payment idempotency key cannot be reused.",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_delete_payment"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/{{ _.debt_id }}",
+      "name": "Delete debt and settlement history",
+      "description": "Permanently deletes this debt and all its settlement history. This action cannot be undone.",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -810,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_delete"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/{{ _.debt_id }}",
+      "name": "Archive debt",
+      "description": "Archives the debt without deleting its history. Archived debts are hidden by default and cannot receive new settlements.",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"is_archived\": true\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_archive"
+    },
+    {
+      "parentId": "fld_debts",
+      "modified": 1796737180434,
+      "created": 1796737180434,
+      "url": "{{ _.base_url }}/debts/{{ _.debt_id }}",
+      "name": "Restore debt",
+      "description": "Restores an archived debt so it appears in the default list and can receive settlements again.",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"is_archived\": false\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "_type": "request",
+      "_id": "req_debts_restore"
+    }
+  ]
+}
