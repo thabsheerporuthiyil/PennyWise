@@ -18,6 +18,9 @@ PennyWise/
 See [docs/architecture.md](docs/architecture.md) for service boundaries, auth/data flow, module
 ownership, and the milestone sequence.
 
+For production hosting, see [docs/deployment.md](docs/deployment.md) for the Northflank backend and
+Vercel frontend setup.
+
 ## Local development on Windows
 
 First create local configuration files and enter your own Supabase values. The shared Supabase
